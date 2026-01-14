@@ -141,12 +141,17 @@ class GUI(tk.Tk):
         self.input = self.input_cls.get()
         res = self.get_results()
         self._clear_output()
+        self._clear_input()
         self._show_output(res)
         return
 
     def _clear_output(self):
         """Tühjendab tulemuste tekstikasti."""
         self.output.delete(1.0, tk.END)
+
+    def _clear_input(self):
+        """Tühjendab tulemuste tekstikasti."""
+        self.input_cls.delete(0, tk.END)
 
     def _show_output(self, text):
         for line in text.splitlines():
@@ -159,4 +164,5 @@ class GUI(tk.Tk):
 
     def clear(self):
         self._clear_output()
+        self._clear_input()
         return
